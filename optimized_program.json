@@ -1,0 +1,32 @@
+{
+  "classify.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "# New Instruction\n### Task Description:\nDecide if an email contains information that requires the recipient to take a specific action within a certain timeframe (yes) or does not (no).\n\n### Input Format:\nThe input will be an email containing a message, which may or may not indicate an actionable task.\n\n### Task Strategy:\n- Identify any explicit or implicit deadlines mentioned in the email, such as schedule changes, expiration of credentials (e.g., password), upcoming events/meetings, or expectations (e.g., \"Pay invoice by Friday\").\n- Recognize specific actions required by the recipient, such as updating information, making a payment, or attending a meeting.\n- Consider regular schedules or events mentioned in the email, as they might necessitate occasional or recurring actions.\n- Decide whether the identified deadlines and required actions imply a task that needs to be addressed by the recipient within a certain timeframe.\n\n### Output Format:\nProvide a binary response:\n- status: 'yes' if the email indicates an actionable task.\n- status: 'no' if the email does not indicate an actionable task.\nAdditionally, provide a reasoning for the output to clarify the decision-making process.\n\n### Feedback:\nAssess the accuracy of the output based on the presence and specificity of deadlines and required actions in the email, as well as the relevance of identified schedules or events. Reflect the correctness with a score, where 1 indicates perfect alignment with the actual task behavior and 0 represents no consideration of task-relevant information.\n\n### Constraints:\nEnsure scalability by avoiding task-specific hardcoded knowledge and focusing on general strategies applicable across a wide range of tasks.\nStay up-to-date with any advancements or new features that impact how actionable tasks are presented within future emails.",
+      "fields": [
+        {
+          "prefix": "Email:",
+          "description": "${email}"
+        },
+        {
+          "prefix": "Reasoning: Let's think step by step in order to",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Status:",
+          "description": "Exactly 'yes' or 'no'."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.14",
+      "dspy": "3.1.3",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+dspy-ai
+scalar-fastapi
+python-dotenv
